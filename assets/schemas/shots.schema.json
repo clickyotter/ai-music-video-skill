@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ai-music-video/shots.schema.json",
+  "title": "shots.json — the edit",
+  "description": "One entry per shot, in order. Times are seconds on the song timebase. Prefer an `anchor` (lyric + snapping rule) and let a script resolve t0 against lyrics.json and audio.json; t0/t1 are the resolved values.",
+  "type": "object",
+  "required": ["duration", "shots"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "duration": { "type": "number", "exclusiveMinimum": 0 },
+    "route": { "enum": ["editorial", "narrative", "plates"], "description": "Style route; see references/routes.md." },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "t0", "t1"],
+        "properties": {
+          "name": { "type": "string" },
+          "t0": { "type": "number" },
+          "t1": { "type": "number" },
+          "setting": { "type": "string" },
+          "palette": { "type": "string" },
+          "accent": { "type": "string" },
+          "texture": { "type": "string" }
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "t0", "t1", "out"],
+        "properties": {
+          "id": { "type": "string" },
+          "t0": { "type": "number", "minimum": 0 },
+          "t1": { "type": "number" },
+          "anchor": {
+            "type": "object",
+            "description": "How t0 is derived (resolved by scripts/resolve_shots.py). Find the line by `line` (lyric index i) or `lyric` (case-insensitive text; `nth`, 1-based, when ambiguous).",
+            "properties": {
+              "rule": {
+                "enum": ["beat_before_first_word", "downbeat_after_line_end", "word_start", "beat", "downbeat"]
+              },
+              "line": { "type": "integer", "minimum": 0 },
+              "lyric": { "type": "string" },
+              "nth": { "type": "integer", "minimum": 1 },
+              "word": { "type": ["string", "integer"], "description": "Word text or index within the line (word_start)." },
+              "word_nth": { "type": "integer", "minimum": 1 },
+              "beat": { "type": "number", "description": "Beat index (fractional allowed) for rule 'beat'." },
+              "bar": { "type": "integer", "minimum": 0, "description": "Bar index for rule 'downbeat'." },
+              "grid": { "enum": ["beat", "eighth", "downbeat"], "description": "Grid used by beat_before_first_word (default beat)." },
+              "tol": { "type": "number", "minimum": 0, "description": "Tolerance in seconds after the word start (default 0.02)." },
+              "offset": { "type": "number", "description": "Seconds added after the rule." }
+            }
+          },
+          "chapter": { "type": "string" },
+          "lines": { "type": "array", "items": { "type": "integer" }, "description": "Indices of lyric lines this shot covers." },
+          "lead_on_screen": { "type": "boolean" },
+          "framing": { "type": "string", "description": "e.g. CU, MCU, MS, FS, WS" },
+          "action": { "type": "string" },
+          "camera": { "type": "string" },
+          "source": {
+            "enum": ["video", "plate_2_5d", "code"],
+            "description": "video = generated video clip; plate_2_5d = still plate with parallax; code = drawn entirely in code."
+          },
+          "clip": { "type": "string", "description": "Id of a generated video clip (see `clips`)." },
+          "plate": { "type": "string", "description": "Id of a still plate (see `plates`)." },
+          "type": {
+            "type": "array",
+            "description": "How lyric text appears in this shot.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "line": { "type": "integer" },
+                "mode": { "type": "string", "description": "e.g. subtitle, coverline, masthead, mass, karaoke, diegetic, none" },
+                "text": { "type": "string" },
+                "placement": { "type": "string" }
+              }
+            }
+          },
+          "meaning": { "type": "string", "description": "The on-screen event that says what this line means (explainer graphic, acted visual pun, or lyric-as-graphic)." },
+          "reads": {
+            "type": "array",
+            "description": "What the viewer must understand, in order, with the time each needs. Must not overlap and must lie inside [t0, t1].",
+            "items": {
+              "type": "object",
+              "required": ["t0", "t1", "what"],
+              "properties": {
+                "t0": { "type": "number" },
+                "t1": { "type": "number" },
+                "what": { "type": "string" }
+              }
+            }
+          },
+          "out": { "type": "string", "description": "How this shot hands over to the next (hard cut on beat, match cut on X, wipe, action cut...). Required." },
+          "device": { "type": "string", "description": "State of the running device (counter, meter, progress) in this shot." },
+          "accent": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "clips": {
+      "type": "array",
+      "description": "Generated video clips.",
+      "items": {
+        "type": "object",
+        "required": ["clip", "duration"],
+        "properties": {
+          "clip": { "type": "string" },
+          "duration": { "type": "number" },
+          "first_frame": { "type": "string", "description": "Plate id or file used as the first frame. Two clips should not share one." },
+          "sing": { "type": "boolean" },
+          "song_t0": { "type": "number" },
+          "words": { "type": "string" },
+          "prompt": { "type": "string" }
+        }
+      }
+    },
+    "plates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["plate"],
+        "properties": {
+          "plate": { "type": "string" },
+          "prompt": { "type": "string" },
+          "aspect": { "type": "string" }
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "video_seconds_max": { "type": "number" },
+        "video_clips_max": { "type": "integer" },
+        "lead_on_screen_min": { "type": "number", "minimum": 0, "maximum": 1 },
+        "max_shots_per_plate": { "type": "integer" }
+      }
+    }
+  },
+  "additionalProperties": true
+}

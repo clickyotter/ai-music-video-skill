@@ -1,0 +1,15 @@
+# Modified: default workflow has no coding-model API or media-generation dependency.
+# Local acoustic alignment is opt-in; do not install model packages by default.
+# Core (all audio scripts)
+numpy>=1.22
+scipy>=1.8
+librosa>=0.10
+soundfile>=0.12
+# Optional: plots (--plot / --qa) and nicer contact sheets
+matplotlib>=3.5
+pillow>=9.0
+# Optional: lyric alignment (align_lyrics.py); pypinyin only for Chinese lyrics
+# torch>=2.1
+# torchaudio>=2.1
+# pypinyin>=0.49
+# Also required on PATH: ffmpeg and ffprobe

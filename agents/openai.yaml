@@ -1,0 +1,6 @@
+interface:
+  display_name: "代码音乐视频"
+  short_description: "模型无关的本地 MV、歌词动画与分镜制作"
+  default_prompt: "使用 $ai-music-video，根据现有歌曲和歌词，用本地代码制作并验证音乐视频，不调用媒体生成服务。"
+policy:
+  allow_implicit_invocation: true

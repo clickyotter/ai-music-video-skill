@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "duration": 60.0,
+  "route": "plates",
+  "chapters": [
+    { "name": "open", "t0": 0.0, "t1": 22.0, "setting": "black paper", "palette": "ink + bone", "accent": "#E8622C" }
+  ],
+  "shots": [
+    {
+      "id": "s001",
+      "t0": 0.0,
+      "t1": 3.6,
+      "chapter": "open",
+      "lines": [],
+      "framing": "WS",
+      "action": "a single orange dot draws itself across the black frame",
+      "camera": "locked",
+      "source": "code",
+      "type": [],
+      "meaning": "hook: the motif that will carry every transition",
+      "reads": [
+        { "t0": 0.3, "t1": 1.6, "what": "an orange dot is moving" },
+        { "t0": 1.8, "t1": 3.4, "what": "its trail is writing a word" }
+      ],
+      "out": "match cut: the trail becomes the first lyric's baseline",
+      "device": "hidden"
+    },
+    {
+      "id": "s002",
+      "t0": 3.6,
+      "t1": 8.2,
+      "anchor": { "line": 0, "rule": "beat_before_first_word" },
+      "chapter": "open",
+      "lines": [0],
+      "framing": "MS",
+      "action": "the first line is written by the dot, word by word on its sung time",
+      "camera": "slow push, log-zoom 1.0 -> 1.15",
+      "source": "code",
+      "type": [{ "line": 0, "mode": "diegetic", "placement": "centre, on the trail" }],
+      "meaning": "lyric-as-graphic",
+      "reads": [
+        { "t0": 3.8, "t1": 8.0, "what": "the line, read along with the singing" }
+      ],
+      "out": "hard cut on the downbeat after the line ends",
+      "device": "value 0.02, shown on a label in the scene"
+    }
+  ],
+  "clips": [],
+  "plates": [],
+  "budget": {
+    "video_seconds_max": 0,
+    "video_clips_max": 0,
+    "lead_on_screen_min": 0.0,
+    "max_shots_per_plate": 3
+  }
+}

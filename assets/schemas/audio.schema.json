@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ai-music-video/audio.schema.json",
+  "title": "audio.json — beat grid, sections and optional events",
+  "description": "All times are seconds on the song timebase (gapless decode of the final mix). `beats` is the fitted grid, not raw tracker output. audio.approx.json uses the same schema with a guessed tempo.",
+  "type": "object",
+  "required": ["duration", "beats"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "duration": { "type": "number", "exclusiveMinimum": 0 },
+    "tempo_model": {
+      "enum": ["constant", "curve", "approx"],
+      "description": "constant = period + phase fit; curve = smooth tempo curve fit (songs that speed up or drift)."
+    },
+    "bpm": { "type": "number", "exclusiveMinimum": 0, "description": "Constant tempo, or mean tempo for a curve." },
+    "beat_period": { "type": "number", "exclusiveMinimum": 0 },
+    "time_signature": { "type": "integer", "minimum": 1, "default": 4 },
+    "beats": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "number" },
+      "description": "Strictly increasing beat times."
+    },
+    "downbeats": { "type": "array", "items": { "type": "number" } },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "start", "end"],
+        "properties": {
+          "name": { "type": "string" },
+          "start": { "type": "number" },
+          "end": { "type": "number" }
+        }
+      }
+    },
+    "onsets": {
+      "type": "object",
+      "description": "Optional discrete events as [time, strength 0..1] pairs, e.g. kick, snare, hat, vocal.",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+      }
+    },
+    "fit": {
+      "type": "object",
+      "description": "Diagnostics of the grid fit.",
+      "properties": {
+        "score": { "type": "number" },
+        "phase_drift_ms": { "type": "number", "description": "Largest per-window phase deviation from the fitted grid." },
+        "stem_offset_ms": { "type": "number", "description": "Measured offset of the stem used, already removed." }
+      }
+    },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ai-music-video/lyrics.schema.json",
+  "title": "lyrics.json — line, word and syllable timings",
+  "description": "All times are seconds on the song timebase: the gapless decode of the final mix. lyrics.approx.json uses the same schema with line-level times, words spread evenly inside each line, and conf = 0.",
+  "type": "object",
+  "required": ["lines"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "precision": {
+      "enum": ["approx", "line", "word", "syllable"],
+      "description": "Finest level that was actually aligned (not estimated)."
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["i", "text", "start", "end", "words"],
+        "properties": {
+          "i": { "type": "integer", "minimum": 0 },
+          "text": { "type": "string" },
+          "section": { "type": "string" },
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "minimum": 0 },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["w", "start", "end"],
+              "properties": {
+                "w": { "type": "string", "description": "Word as displayed." },
+                "start": { "type": "number", "minimum": 0 },
+                "end": { "type": "number", "minimum": 0 },
+                "conf": { "type": "number", "minimum": 0, "maximum": 1 },
+                "syl": {
+                  "type": "array",
+                  "description": "Sub-word units as [start, end] pairs: letters of an acronym, parts of a compound, syllables, or characters of a CJK word.",
+                  "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+                },
+                "fixed": { "type": "string", "description": "Why this word was corrected by hand, if it was." }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "extras": {
+      "type": "array",
+      "description": "Vocal passages not covered by any lyric (ad-libs, backing pads, humming).",
+      "items": {
+        "type": "object",
+        "required": ["start", "end"],
+        "properties": {
+          "start": { "type": "number" },
+          "end": { "type": "number" },
+          "desc": { "type": "string" }
+        }
+      }
+    },
+    "notes": { "type": "string", "description": "Method, timebase, and the error range of uncertain words." }
+  },
+  "additionalProperties": true
+}
