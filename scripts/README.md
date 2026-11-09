@@ -302,7 +302,7 @@ The edit is written as rules, not frozen seconds, so a new alignment re-times th
 
 Every rule also takes `offset` (seconds, may be negative).
 
-`downbeat_after_line_end` takes the *nearest* downbeat, as PV's `after()` does, so it can land before the line's end, even before its last word. Check `validate_shots.py` and the hand-off sheet, or use `offset`.
+`downbeat_after_line_end` takes the *nearest* downbeat, as the reference implementation's `after()` does, so it can land before the line's end, even before its last word. Check `validate_shots.py` and the hand-off sheet, or use `offset`.
 
 The first shot must start at 0 (`validate_shots.py` reports `gap_start` otherwise). Give it a plain `t0: 0` and no anchor: an anchor such as `{"rule": "beat", "beat": 0}` puts it on the first beat, which is rarely at 0 s.
 

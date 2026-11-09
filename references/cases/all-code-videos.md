@@ -1,10 +1,14 @@
-# Case: two all-code P(doom) videos (September 2026)
+# Reference: all-code music videos (September 2026)
 
-Two all-code music videos, with Claude in Claude Code, for the Suno "Claude-Pop" version of *I'm Upping My P(doom)* (156.6 s). No generated images or video: every frame is a function of song time. Song, lyrics and the Clawd character belong to their owners; learn the methods, don't reuse the assets.
+Two all-code music videos for the Suno "Claude-Pop" version of *I'm Upping My P(doom)* (156.6 s). No generated images or video: every frame is a function of song time. Learn the methods; do not reuse the song, lyrics or character assets.
 
-This skill summarises the three public implementations below and quotes a few lines.
+Three public implementations are compared below. They are labelled by technique, not by project.
 
-## PD — watercolour cartoon p5.js implementation
+- **FILM-B** — watercolour cartoon, p5.js, one canvas.
+- **BASE-B** — a general character-animation base derived from FILM-B.
+- **FILM-C** — three.js / WebGL, typed scenes, its own CTC alignment pipeline.
+
+## FILM-B — p5.js watercolour cartoon
 
 | | |
 |---|---|
@@ -14,17 +18,17 @@ This skill summarises the three public implementations below and quotes a few li
 | Code | chapters 6586 lines (414–926 each), shared layer 851 |
 | Docs | ANIMATION_GUIDE 117 lines, STORYBOARD 131 lines, both written by the model |
 | Lyrics | 46 lines, line-level times taken from the original video's burned-in subtitles |
-| Human input | gen 1: "use the Clawd character design", "give each lyric interesting visuals and transitions"; gen 2 added: P5 brushstrokes, every scene visually interesting, every scene transitions into the next. Gen 1 ran at medium effort |
+| Human input | gen 1: "use the character design", "give each lyric interesting visuals and transitions"; gen 2 added: P5 brushstrokes, every scene visually interesting, every scene transitions into the next. Gen 1 ran at medium effort |
 
 Learn: the code character and its acting API; the guest registry; the Out column; literal visual puns; the stage thermometer as running device; the curtain that opens and closes the video; 4 brush wipes between chapters with action hand-offs inside; the gen 1 → gen 2 comparison ([code-animation.md](../code-animation.md) §12).
 
 Don't copy: karaoke progress estimated from character counts; cuts taken from subtitle times; a grid at the wrong tempo ratio; one global jitter seed; a front-only character; cross-chapter contracts that live only in comments.
 
-## CAB — general character-animation base
+## BASE-B — general character-animation base
 
-A later general base: a 461-line guide with three goals (Handmade, Alive, One piece) over seven rules; **reads** timing; an animation-principles section (no twinning, no constant speed); 31 emotions and 5 key views; per-element `boilSeed(key)`; additive `glow()`; three review scales (sheet / strip / crop, with `crop-at` following a world point); a common-failures list; "never reuse the examples". Rule 6, "Transitions always", makes every seam a transition. Higher effort made scenes richer; all test films ran at xhigh.
+A later general base built from FILM-B: a 461-line guide with three goals (Handmade, Alive, One piece) over seven rules; **reads** timing; an animation-principles section (no twinning, no constant speed); 31 emotions and 5 key views; per-element `boilSeed(key)`; additive `glow()`; three review scales (sheet / strip / crop, with `crop-at` following a world point); a common-failures list; "never reuse the examples". Rule 6, "Transitions always", makes every seam a transition. Higher effort made scenes richer; all test films ran at xhigh.
 
-## PV — three.js / WebGL implementation
+## FILM-C — three.js / WebGL plates
 
 | | |
 |---|---|
@@ -51,8 +55,8 @@ Don't copy: downstream geometry copied into upstream scenes; 1000+-line scene fi
 
 Revisions are written in place with a reason ("Revision 2 retired the realistic engraved human eye … the client found it uncanny"), so agents know why not to bring it back.
 
-## What the two teach next to EV
+## What the three teach together
 
-- Same song, same model, two very different films: the route decided lyric display, transition density and the running device ([routes.md](../routes.md)).
+- Same song, same model, three very different films: the route decided lyric display, transition density and the running device ([routes.md](../routes.md)).
 - All-code removes identity drift, lip-sync and generation budgets; the work moves to storyboarding, reads, review and rendering. It suits abstract, information-design and cartoon subjects, not songs that need a real performer.
 - All three treat "a frame is a pure function of time" as the engine floor, give each agent its own files, and review with contact sheets.

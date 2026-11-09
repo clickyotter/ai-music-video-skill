@@ -1,14 +1,14 @@
-# Case: a TUI music video drawn frame-by-frame in code (September 2026)
+# Reference: TUI music video drawn frame-by-frame in code (September 2026)
 
-This all-code TUI-style PV is a frame-by-frame rendering in code. The left half is a DeepSeek Harness chat window rebuilt as one static HTML page per frame and screenshotted by headless Chromium; the right half is a terminal-drawn 'model world' (Transformer, convolution, diffusion, RLHF) painted with PIL. No generated images or video, no video editor, no hand keyframes: every frame is a pure function of song time. Song and lyrics are not distributed; the whale-maid art is CC BY-NC-SA 4.0; the code is MIT.
+An all-code TUI-style music video. The left half is a DeepSeek Harness chat window rebuilt as one static HTML page per frame and screenshotted by headless Chromium; the right half is a terminal-drawn 'model world' (Transformer, convolution, diffusion, RLHF) painted with PIL. No generated images or video, no video editor, no hand keyframes: every frame is a pure function of song time. Song and lyrics are not distributed; the artwork is CC BY-NC-SA 4.0.
 
-## DP — dsh-pv
+## Form
 
 | | |
 |---|---|
 | Form | Python + PIL on a 1280×720 canvas at 24 fps; left pane = static HTML + Playwright screenshots at 354×537, right pane = PIL terminal-drawn model world |
-| Song | Mili world.execute(me);, 211.9 s, timed against one exact mp3 (sha256 in data/song.json) |
-| Lyrics | LRCLIB 36914646 LRC + an external word timeline; the repo stores text-free skeletons and rebuilds both files from your LRC, checked by sha256 |
+| Song | 211.9 s, timed against one exact mp3 (sha256 in data/song.json) |
+| Lyrics | LRCLIB LRC + an external word timeline; the repo stores text-free skeletons and rebuilds both files from your LRC, checked by sha256 |
 | Structure | 9 chapter groups A1–G over 0–211.9 s; continuity_full_v2 re-choreographs 96 shots; dancer timetable in mmd_motion_eval_20260927/pv_full.py |
 | Cuts | direction.py CHOREO table per shot pair: reflow / zoom / pan / spin / crt / glide, hard cut = None |
 | Render | dsh_her.py swaps the right engine's her pane for the screenshots in memory, renders chunks in parallel into one ffmpeg, concat, mux song + chime; 4K = 3× nearest-neighbour |
@@ -17,7 +17,7 @@ This all-code TUI-style PV is a frame-by-frame rendering in code. The left half 
 
 1. check — tools, fonts, song sha256 (`build.py:84`).
 2. lyrics — fetch LRCLIB LRC, merge text back into the two text-free timing skeletons; the rebuilt files must match stored sha256 or nothing is written (`tools/lyrics.py:222`).
-3. dancer — placeholder_h3.py draws stand-in dancer frames from the in-repo whale-maid art (the real MMD + video-generation frames are not redistributed).
+3. dancer — placeholder_h3.py draws stand-in dancer frames from the in-repo art (the real MMD + video-generation frames are not redistributed).
 4. pages — 9 batch scripts write one static HTML + a frames JSON per frame; node seg_shot.mjs screenshots every frame to dsh_frames/NNNNN.png, N = round(t × 24).
 5. render — dsh_her.py renders a lossless 720p master in parallel chunks, then ffmpeg converts with BT.709 and mixes the chime at 207.873 s.
 
@@ -40,11 +40,11 @@ This all-code TUI-style PV is a frame-by-frame rendering in code. The left half 
 7. Timeline continuity asserted in code: finalize() raises on any gap/overlap and shots must cover 0..END_T; the dancer plan asserts adjacency to 1e-9 s (`pv_full.py:35`). Pitfall: a silent gap is a bug that ships; assert it instead.
 8. Audio features precomputed once and cached; correct the clock against reality (audio_features is 48.039 rows/s, not 48 — kit.py recomputes music.RATE, `kit.py:50`). Pitfall: trust a nominal sample rate and the whole song drifts 0.19 s by the end.
 
-## How it differs from the other cases
+## How it differs from the other routes
 
-- vs EV (generated route): dsh-pv spends zero budget on plates, clips and lip-sync; the whole 'performer' is a TUI character plus a chat window, so identity drift cannot happen.
-- vs PD/CAB (all-code cartoon): dsh-pv has two canvases with two determinism strategies (PIL drawing + browser screenshots), while PD is one p5.js world; dsh-pv's transitions are per-shot-pair choreography in a table, not a brush-wipe vocabulary.
-- vs PV (three.js plates): PV aligns words with its own CTC pipeline and drives a WebGL engine at 60 fps; dsh-pv uses a pre-existing LRC + external word timeline and draws with PIL at 24 fps. Both still land on the same floor: the song is the clock, and times are looked up by lyric content, never typed as seconds.
+- vs the generated route: this spends zero budget on plates, clips and lip-sync; the whole 'performer' is a TUI character plus a chat window, so identity drift cannot happen.
+- vs the all-code cartoon route: this has two canvases with two determinism strategies (PIL drawing + browser screenshots), while the cartoon route is one p5.js world; transitions are per-shot-pair choreography in a table, not a brush-wipe vocabulary.
+- vs the three.js plates route: that aligns words with its own CTC pipeline and drives a WebGL engine at 60 fps; this uses a pre-existing LRC + external word timeline and draws with PIL at 24 fps. Both still land on the same floor: the song is the clock, and times are looked up by lyric content, never typed as seconds.
 
 ## Asset boundaries
 

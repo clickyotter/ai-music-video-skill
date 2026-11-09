@@ -1,8 +1,8 @@
-# Case: a techwear fashion-show lyric video (September 2026)
+# Reference: fashion-show lyric video (September 2026)
 
-A 5:06 lyric music video: a techwear fashion show where each "Look N" is a Silicon Valley meme, walked by an AI model who is also a fashion model; a split-flap board counts down "18 MONTHS TO ESCAPE THE PERMANENT UNDERCLASS" until it flips to "THERE IS NO UNDERCLASS" and the runway lifts off. The production used a coding agent as the production team; the direction log below is the source material.
+A 5:06 lyric music video: a techwear fashion show where each "Look N" is a Silicon Valley meme, walked by an AI model who is also a fashion model; a split-flap board counts down "18 MONTHS TO ESCAPE THE PERMANENT UNDERCLASS" until it flips to "THERE IS NO UNDERCLASS" and the runway lifts off. The production used a coding agent as the production team. This document records the transferable methods and measured numbers, not the source artwork.
 
-Contents: 1. Numbers · 2. Lessons from the direction log · 3. Breakdown of the master (edit rhythm, colour, overlay, hook, lyric modes, explainer graphics, blank props) · 4. The one-prompt brief it started from
+Contents: 1. Numbers · 2. Direction lessons · 3. Breakdown of the master (edit rhythm, colour, overlay, hook, lyric modes, explainer graphics, blank props) · 4. The one-prompt brief
 
 ## 1. Numbers
 
@@ -16,34 +16,36 @@ Contents: 1. Numbers · 2. Lessons from the direction log · 3. Breakdown of the
 | GPU steps | stems, beats, word alignment, depth maps, object tracking, a lip-sync fallback, exemplar-based video colourisation |
 | Render | 7354 frames at 1080p, ≈ 63 min on 4 cores, CRF 16 |
 | Time | ≈ 19 hours wall clock; ≈ 50 director messages |
-| Claude | 1.4 B tokens ≈ $626 at API rates: animation $301 / main session $185 / storyboard $95 / research and lyrics $44; 96% cache re-reads |
+| Agent cost | 1.4 B tokens ≈ $626 at API rates: animation $301 / main session $185 / storyboard $95 / research and lyrics $44; 96% cache re-reads |
 
-## 2. Lessons from the direction log
+## 2. Direction lessons
 
-| When | What the director said (excerpt or paraphrase) | Lesson |
-|---|---|---|
-| start | "dig into what made it so great" | take the reference apart first |
-| +0:26 | listed each tool's quota; "two phases: 1- planning … and then we'll make our entire one" | inventory resources; plan, then execute |
-| +0:48 | image edits for new angles; "dont sleep on" editing inside the same image model | edit with a high-fidelity model for angles, with the same model for in-style tweaks |
-| +0:48 | the accent "dont need to be restricted to one color the whole time" | the accent can change by chapter |
-| +0:55 | "be really rigorous and then do the seedance prompts only when sure they will work" | be confident before paying |
-| +2:18 | picked the full 5-minute version | the human picks the song; the length follows it |
-| +2:19 | "i want it to be a lyric video too" | requirements arrive late; broadcast them |
-| +2:23 | work autonomously; ping only if a paid tool fails | align, then run |
-| +2:46 | lyrics on beat, "have everything be quite dense" | density and beat are the floor |
-| +3:33 | "show me the short clip w audio before wasting time on the latent sync" | show a result before building a fallback |
-| +3:35 | "like grimes vids … just sync most lips" | most lips, not all |
-| +3:39 | "you must just be doing it wrong" (pointing to a community trend) | when told a tool can do it, study how the community does it |
-| +3:50 | condition every clip on audio, then replace with the master audio | audio in the loop; master audio out |
-| +4:05 | "its perfectly synced while in seedance, but the audio changes when it desyncs … create a cut and make another clip" | the divergence-and-cover method |
-| +4:24 | a target around $70, "up to $150" acceptable | two-level budget |
-| +4:55 / +5:12 | identity swap drifted; a face reference caused giant heads in wide shots | identity by text canon |
-| +5:24 | the model changed the lead's ethnicity between shots until it was stated | always state ethnicity |
-| +5:50 | "not just animated lyrics but things that fit the words … almost explaining the words with visuals" | explainer graphics |
-| +6:31 | no two clips from the same first frame; layered, varied 2.5D; bold transitions "but also not overdone" | variety rules |
-| +6:33 | a reversed head; the ending reused plates (one plate in 8 shots, others in 7 and 6) | human review of contact sheets catches what agents miss |
-| +15:37 | v1 "way too.. gray … loses the Midjourney magic" | stylisation must not kill saturation |
-| +22:06 | write the lessons down, gather the assets | wrap-up |
+Each row is a decision that changed the film, stated as a rule.
+
+| Stage | Rule |
+|---|---|
+| start | Take the reference apart before building. Dig into what made it work. |
+| first pass | Inventory resources (tool quotas, assets, budget) before planning. Plan, then execute. |
+| mid | Use a high-fidelity image model for new angles and the same model for in-style tweaks. |
+| mid | The accent colour can change by chapter; it does not have to stay fixed for the whole film. |
+| mid | Be rigorous before spending money: only run paid generations when the prompt is certain to work. |
+| mid | The human picks the song; the length follows the song, not a target duration. |
+| mid | Requirements arrive late. Broadcast them to every agent as soon as they land. |
+| mid | Work autonomously. Ping the human only when a paid tool fails. |
+| mid | Lyrics on the beat and high visual density are the floor, not a stretch goal. |
+| mid | Show a short clip with audio before investing in a clever fallback. |
+| mid | Most lips in sync is enough; do not block on every lip. |
+| mid | When told a tool can do something, study how the community uses it instead of assuming the tool is broken. |
+| mid | Condition every clip on audio, then replace the track with the master audio in the edit. |
+| mid | When generated audio desyncs, cut at the divergence and make a new clip rather than stretching. |
+| mid | Set two budgets: a target and a hard upper bound. |
+| mid | Identity drift returns when a face reference is used in wide shots; identity by text canon is more stable. |
+| mid | Always state ethnicity and other identity facts; the model changes them between shots otherwise. |
+| late | Do not only animate the lyrics. Make visuals that explain the words. |
+| late | No two clips from the same first frame. Layer and vary 2.5D depth. Bold transitions, but not on every cut. |
+| late | Review contact sheets by hand; humans catch reversed heads and reused plates that agents miss. |
+| late | Stylisation must not kill saturation. A grade that turns everything grey loses the point. |
+| end | Write the lessons down and collect the assets before the session ends. |
 
 ## 3. Breakdown of the master
 
@@ -124,9 +126,9 @@ fake UI (a coding-agent terminal running out of usage, a usage bar, a robotaxi p
 
 Plate prompts asked for blank billboards, tags, cap fronts, split-flap boards and notices; on screen those surfaces carry exactly the lyric's words, in perspective. Inference: generated blank, printed by code.
 
-## 4. The one-prompt brief it started from
+## 4. The one-prompt brief
 
-EV started from a remake of the same P(doom) song built from a single long prompt. Paraphrased points of that prompt, useful as a brief checklist:
+A useful starting brief for an all-or-mostly-generated lyric video, written as a checklist:
 
 - Use the song; think hard about visualising each line; any style, abstract motion allowed.
 - Research references freely, including how other music videos (e.g. K-pop) steer attention.
@@ -138,4 +140,4 @@ EV started from a remake of the same P(doom) song built from a single long promp
 - The video can be a base that JS redraws over (rotoscope idea).
 - Hold attention with on-screen text; compose for big type (character right, words left); alternate captions and big words.
 - Plan rigorously or it will feel stitched together; watch the whole thing repeatedly, screenshot, go back and fix.
-- No Pixar look, no "GPT slop".
+- No Pixar look, no generic AI imagery.

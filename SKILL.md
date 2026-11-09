@@ -29,6 +29,7 @@ license: MIT
 
 TUI 是 plates 的视觉表现，继续使用现有 schema 的 `route: plates`，不引入新的 route 枚举。
 图像提示词和生成视频案例仅作为历史资料，不进入这份 skill 的默认制作流程。
+路线参考：`references/cases/fashion-lyric-video.md`（生成素材）、`references/cases/all-code-videos.md`（全代码角色）、`references/cases/tui-code-mv.md`（TUI）。
 
 ## 制作顺序
 

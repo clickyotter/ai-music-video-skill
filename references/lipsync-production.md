@@ -1,6 +1,6 @@
 # Lip-sync production
 
-Data: every Seedance submission of EV (47 storyboard clips, 30 covers, early tests). A small sample: numbers show direction. Re-test when the model changes. Versions: [tool-versions.md](tool-versions.md).
+Data: every Seedance submission of ROUTE-A (47 storyboard clips, 30 covers, early tests). A small sample: numbers show direction. Re-test when the model changes. Versions: [tool-versions.md](tool-versions.md).
 
 Contents: 0. Which mechanism · 1. How audio-reference sync works · 2. Budget · 3. What fails · 4. Prompts · 5. Windows · 6. Check and cover · 7. The script
 
@@ -19,7 +19,7 @@ Sections 2–5 were measured on the first mechanism; the shot-design rules (fron
 - In reference mode the model copies `@Audio1` into the soundtrack it generates, and **the mouth follows its own soundtrack**.
 - Own track matches the reference → lips in sync; own track drifts → lips drift at the same moment.
 - So sync can be measured: compare the clip's track with the reference vocal and find the divergence (`scripts/avsync_check.py`). The final edit uses your own master audio; the model's track is only for checking.
-- EV's director found this by looking at spectrograms; the prompt syntax came from a community trend.
+- ROUTE-A found this by looking at spectrograms; the prompt syntax came from a community trend.
 
 ## 2. Budget: only sung shots need re-takes
 
@@ -28,11 +28,11 @@ Sections 2–5 were measured on the first mechanism; the shot-design rules (fron
 | Singing | 24 | 15 (1 cover: 7, 2: 4, 3: 3, 4: 1) | ≈ 2.0× |
 | Motion (no singing) | 23 | 0 | 1.0× |
 
-**Budget sung shots at 2× their on-screen seconds and motion shots at 1×**, plus a reserve for a lip-sync-model fallback. Failed and rejected submissions cost too (EV: 91 submissions, of which its generation log records 82; the rest were failures or rejections).
+**Budget sung shots at 2× their on-screen seconds and motion shots at 1×**, plus a reserve for a lip-sync-model fallback. Failed and rejected submissions cost too (ROUTE-A: 91 submissions, of which its generation log records 82; the rest were failures or rejections).
 
 ## 3. What fails
 
-| Feature | EV data | Default rule |
+| Feature | ROUTE-A data | Default rule |
 |---|---|---|
 | Head turns, profile, looking up | 2.0 covers per clip vs 0.89 without; 3 of the 4 clips with ≥ 3 covers turned; both lip-sync-model fallbacks were turn + held note | sung shots frontal, `no head turns`; turns go in motion clips or the edit |
 | Framing | medium close-ups: 6 of 7 needed covers (2.0 each); close-ups: 4 of 10 (0.6 each) | prefer frontal close-ups for singing |
@@ -88,21 +88,21 @@ Two images: `The <car> from @Image1 … the woman from @Image2 steps out …` co
 
 3. Choose the cover mode:
 
-   | Divergence | Do | EV |
+   | Divergence | Do | ROUTE-A |
    |---|---|---|
    | in the second half | cut at the suggestion, generate from that frame, window starting at the cut | 13 of 18 cover setups |
    | from the start | start the window 0.7–3 s earlier (include the previous word or the lead-in) and trim | 4 clips, moved 0.73–2.92 s |
    | < 2 s left | run a lip-sync model on that bit | 2 clips |
 
-   Covers are rarely shorter than 4 s (EV: 23 of 28) and often run past the original clip; use what you need.
+   Covers are rarely shorter than 4 s (ROUTE-A: 23 of 28) and often run past the original clip; use what you need.
 
-4. **Retry limit**: at most two identical retries. EV's 28 covers used only 18 distinct setups; one clip ran the same settings 4 times and two ran 3 times, and all three still ended in the fallback. No cover ever changed framing, camera or action. From the third try, change one variable (drop the turn or orbit, shorten the window, go to a close-up) or fall back.
+4. **Retry limit**: at most two identical retries. ROUTE-A's 28 covers used only 18 distinct setups; one clip ran the same settings 4 times and two ran 3 times, and all three still ended in the fallback. No cover ever changed framing, camera or action. From the third try, change one variable (drop the turn or orbit, shorten the window, go to a close-up) or fall back.
 
-5. Acceptance: not every line. About 86% of EV's sung seconds measured in sync; the director's bar was "like grimes vids … just sync most lips".
+5. Acceptance: not every line. About 86% of ROUTE-A's sung seconds measured in sync; the acceptance bar was to sync most lips, not every lip.
 
 ## 7. The script
 
-`scripts/avsync_check.py` is an independent implementation modelled on the diagnostic plots EV published (spectrogram comparison, similarity curve, local offset, null-hypothesis threshold); it is not EV's tool. Thresholds (null p90 + 0.12, clamped to 0.55–0.85; 0.25 s of bad frames to declare divergence; 0.10 s hysteresis) were calibrated on synthetic signals only:
+`scripts/avsync_check.py` is an independent implementation modelled on the diagnostic plots ROUTE-A published (spectrogram comparison, similarity curve, local offset, null-hypothesis threshold); it is an independent tool. Thresholds (null p90 + 0.12, clamped to 0.55–0.85; 0.25 s of bad frames to declare divergence; 0.10 s hysteresis) were calibrated on synthetic signals only:
 
 - lag estimated correctly within ±450 ms;
 - a splice at 5.00 s is reported at 4.85–4.92 s (early = safe);
