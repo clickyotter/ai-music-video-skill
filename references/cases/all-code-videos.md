@@ -1,8 +1,8 @@
-# Reference: all-code music videos (September 2026)
+# Reference: all-code music video methods
 
-Two all-code music videos for the Suno "Claude-Pop" version of *I'm Upping My P(doom)* (156.6 s). No generated images or video: every frame is a function of song time. Learn the methods; do not reuse the song, lyrics or character assets.
+Three implementation patterns for all-code music videos. No generated images or video: every frame is a function of song time. Learn the methods; do not reuse any existing song, lyrics or character assets.
 
-Three public implementations are compared below. They are labelled by technique, not by project.
+They are labelled by technique, not by project.
 
 - **FILM-B** — watercolour cartoon, p5.js, one canvas.
 - **BASE-B** — a general character-animation base derived from FILM-B.
@@ -12,48 +12,48 @@ Three public implementations are compared below. They are labelled by technique,
 
 | | |
 |---|---|
-| Form | p5.js + p5.brush watercolour cartoon, rendered frame by frame in headless Chrome; 24 fps, 1080p |
-| Grid | 88 BPM, beat 0.682 s, offset 0.21 s — **2/3 of the real 132 BPM**, so half the grid points fall on off-beat eighths |
-| Structure | 9 chapters + opening, 62 shots, mean 2.53 s |
-| Code | chapters 6586 lines (414–926 each), shared layer 851 |
-| Docs | ANIMATION_GUIDE 117 lines, STORYBOARD 131 lines, both written by the model |
-| Lyrics | 46 lines, line-level times taken from the original video's burned-in subtitles |
-| Human input | gen 1: "use the character design", "give each lyric interesting visuals and transitions"; gen 2 added: P5 brushstrokes, every scene visually interesting, every scene transitions into the next. Gen 1 ran at medium effort |
+| Form | p5.js + p5.brush watercolour cartoon, rendered frame by frame in headless Chrome |
+| Grid | a grid derived from the song, with the tempo ratio checked against the audio rather than trusted from the prompt |
+| Structure | chapters plus an opening; one recurring set and guest characters |
+| Code | one chapter file per section, plus a shared layer |
+| Docs | a short animation guide and a storyboard, both written by the model before coding |
+| Lyrics | line-level times taken from burned-in subtitles |
+| Human input | the character design, then one revision round that added brushstrokes, per-scene interest and transitions |
 
-Learn: the code character and its acting API; the guest registry; the Out column; literal visual puns; the stage thermometer as running device; the curtain that opens and closes the video; 4 brush wipes between chapters with action hand-offs inside; the gen 1 → gen 2 comparison ([code-animation.md](../code-animation.md) §12).
+Learn: the code character and its acting API; the guest registry; the Out column; literal visual puns; the running device; the curtain that opens and closes the film; brush wipes between chapters with action hand-offs inside; the gen 1 → gen 2 comparison ([code-animation.md](../code-animation.md) §12).
 
 Don't copy: karaoke progress estimated from character counts; cuts taken from subtitle times; a grid at the wrong tempo ratio; one global jitter seed; a front-only character; cross-chapter contracts that live only in comments.
 
 ## BASE-B — general character-animation base
 
-A later general base built from FILM-B: a 461-line guide with three goals (Handmade, Alive, One piece) over seven rules; **reads** timing; an animation-principles section (no twinning, no constant speed); 31 emotions and 5 key views; per-element `boilSeed(key)`; additive `glow()`; three review scales (sheet / strip / crop, with `crop-at` following a world point); a common-failures list; "never reuse the examples". Rule 6, "Transitions always", makes every seam a transition. Higher effort made scenes richer; all test films ran at xhigh.
+A later general base built from FILM-B: a short guide with three goals (Handmade, Alive, One piece) over seven rules; **reads** timing; an animation-principles section (no twinning, no constant speed); a small emotion and view set; per-element `boilSeed(key)`; additive `glow()`; three review scales (sheet / strip / crop, with `crop-at` following a world point); a common-failures list; "never reuse the examples". One rule makes every seam a transition. Higher reasoning effort made scenes richer; all test films ran at the highest effort.
 
 ## FILM-C — three.js / WebGL plates
 
 | | |
 |---|---|
-| Form | TypeScript + three.js + GLSL + Canvas2D (bun + Vite); preview = export; 1080p60 / 4K60 |
-| Grid | 132.007 BPM constant, first beat 0.238 s; 345 beats, 87 bars, 14 sections |
-| Lyrics | 46 lines, 227 words, word-level + 17 words with syllable timings; 116 words conf ≥ 0.85, 4 words < 0.5; 17 hand fixes |
-| Timeline | 22 entries (14 plates + 3 prompt interludes + 4 hooks + outro), median entry 6.8 s, hooks 3–4 beats |
-| Cuts | 21 boundaries, all on beats, 7 on downbeats; between 0.43 s before and 0.03 s after the line's first word |
-| Code | scenes ≈ 19,600 lines (largest 1461), engine ≈ 2400, analysis Python ≈ 1300–1500 |
-| Render | 4K song ≈ 2.5 h on an M5 Pro, 13 GB at CRF 16 |
-| Process | scenes owned by several agents; the treatment records revisions 2–5 with reasons |
+| Form | TypeScript + three.js + GLSL + Canvas2D (bun + Vite); preview = export |
+| Grid | constant tempo fitted to the audio, with the first beat and bar count measured |
+| Lyrics | word-level timings, some syllables, confidence per word, a hand-fix table |
+| Timeline | a small number of entries (plates, prompt interludes, hooks, outro) with a median entry of a few seconds |
+| Cuts | all boundaries on beats, most on downbeats, within a narrow window around the line's first word |
+| Code | many scene files, a shared engine, a small Python analysis layer |
+| Render | 4K on a desktop GPU, one pass, CRF 16 |
+| Process | scenes owned by several agents; the treatment records revisions with reasons |
 
 Learn: the alignment and analysis pipeline ([lyric-alignment.md](../lyric-alignment.md)); approx data first and content-addressed times; the timeline as rules; lyrics as graphics; the motif carrying transitions; the running device appearing in place; hooks escalating with the arrangement; motion-blur rules; the hand-off sheet; the rewind-to-frame-1 ending; type craft.
 
-Don't copy: downstream geometry copied into upstream scenes; 1000+-line scene files; QA scripts with a hard-coded tempo and phase (0.708 s vs the fitted 0.238 s); an Apple-only Whisper; a hard-coded `metal` GPU backend.
+Don't copy: downstream geometry copied into upstream scenes; very long scene files; QA scripts with a hard-coded tempo and phase; an Apple-only Whisper; a hard-coded `metal` GPU backend.
 
 ### A taste file in five parts
 
-1. **Concept in one paragraph**: "presented as plates from an illustrated treatise on the end of the world: each set piece has its own instrument, idiom and dry humour"; visual puns and transformations, never literal illustration of each line.
-2. **Voice and motion**: "Dynamic: something is always moving, and big changes land on the beat … strong eases (`outExpo`, `inOutCubic`, springs), holds, then snaps."
-3. **Anti-slop list**: "no purple/cyan neon cyberpunk, no glowing brains, no Matrix code rain, no lens-flare soup, no generic particle nebulae, no stock "AI" imagery".
+1. **Concept in one paragraph**: present the film as plates from an illustrated treatise; each set piece gets its own instrument, idiom and dry humour. Use visual puns and transformations, never a literal illustration of each line.
+2. **Voice and motion**: something is always moving, and big changes land on the beat. Use strong eases (`outExpo`, `inOutCubic`, springs), holds, then snaps.
+3. **Anti-slop list**: no purple/cyan neon cyberpunk, no glowing brains, no Matrix code rain, no lens-flare soup, no generic particle nebulae, no stock "AI" imagery.
 4. **Originality limits**: memes as ideas, not the original images; product names only as lyric text; no imitation of product UI.
-5. **Colour and type roles**: one signal colour plus one rare accent owned by one moment (≈ 2 s); only the signal colour glows and body text never blooms; some plates flip to a light ground; one job per typeface.
+5. **Colour and type roles**: one signal colour plus one rare accent owned by one moment; only the signal colour glows and body text never blooms; some plates flip to a light ground; one job per typeface.
 
-Revisions are written in place with a reason ("Revision 2 retired the realistic engraved human eye … the client found it uncanny"), so agents know why not to bring it back.
+Revisions are written in place with a reason, so agents know why not to bring an idea back.
 
 ## What the three teach together
 

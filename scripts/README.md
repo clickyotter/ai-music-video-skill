@@ -102,8 +102,7 @@ search, then a robust linear fit of kick-attack residuals corrects phase and per
 The drum stem's offset against the mix is measured and removed first
 (`--drums-offset-ms auto`, recorded as `fit.stem_offset_ms`).
 
-**curve**: for songs that speed up or drift (a real case went from 131.5 to
-133.9 BPM). Windowed (15 s) tempo estimates seed librosa's dynamic-programming beat
+**curve**: for songs that speed up or drift. Windowed (15 s) tempo estimates seed librosa's dynamic-programming beat
 tracker on the same envelope; tracked beats are numbered (skips tolerated), a
 robust least-squares cubic B-spline beat index -> time is fitted (knot every
 `--knot-beats`, default 32), and the kick residuals fix the phase. Beyond the
@@ -229,10 +228,10 @@ Tests: `tests/test_check_timebase.py`, `test_fit_beat_grid.py`,
   within +-1 ms (waveform method; envelope method within +-2 ms on a 10 ms
   shift); `--write-fixed` output re-checks as aligned (< 0.2 ms); an MP3 of the
   mix encoded with ffmpeg/LAME decodes gaplessly (offset < 1 ms vs its WAV source).
-- `fit_beat_grid.py`: synthetic kick/snare/hat tracks at 88 and 132.007 BPM with
+- `fit_beat_grid.py`: synthetic kick/snare/hat tracks at two different tempos with
   arbitrary first-beat offsets: period error < 0.05 %, every beat within 3 ms
   (observed ~1.5 ms systematic bias from the kick-attack definition); a 23 ms
-  late drum stem is detected and corrected; mix-only input; a 126 -> 134 BPM ramp:
+  late drum stem is detected and corrected; mix-only input; a tempo ramp:
   the constant model warns, the curve model keeps every beat within 10 ms
   (observed ~2 ms); an unaccented click track at 88 BPM with range 70-180 picks
   88 (176 reported as an alternative), with range 150-200 picks 176 (88 reported,

@@ -24,8 +24,7 @@ constant  brute-force period x phase search on a spectral-flux onset envelope
 curve     beats tracked by dynamic programming (librosa) on the same envelope,
           seeded with the constant fit, indexed, then a robust least-squares
           cubic B-spline beat index -> time (knot every --knot-beats beats) and
-          the same kick-based phase correction. For songs that speed up (a real
-          case went from 131.5 to 133.9 BPM) or drift.
+          the same kick-based phase correction. For songs that speed up or drift.
 
 Downbeats: guessed from where kicks and snares fall in the bar (snare on 2 and
 4). Kick-on-1-vs-3 decides the remaining half-bar ambiguity, which is weak

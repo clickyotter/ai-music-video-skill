@@ -1,6 +1,6 @@
 # Prompt patterns
 
-Structures and short excerpts from prompts a reference production ran. Keep the structure, replace the content. Findings marked "ROUTE-A-measured" were measured on specific model versions ([tool-versions.md](tool-versions.md)); re-test on other models.
+Structures and short excerpts from prompts a reference production ran. Keep the structure, replace the content. Findings marked "measured" were checked on specific model versions ([tool-versions.md](tool-versions.md)); re-test on other models.
 
 Contents: 1. Plates · 2. Character canon · 3. Identity method · 4. Audio-conditioned video · 5. Song generation
 
@@ -22,7 +22,7 @@ Parameters: use the image model's "raw" / low-stylisation mode plus the director
 
 Reuse one style phrase for every shot in a chapter; change it at chapter boundaries. Store the phrases in a file and read them when batching — typed by hand they drift ("only warm light" / "only warm note", with and without hex).
 
-ROUTE-A excerpts:
+Prompt structure:
 
 | Chapter | Style words (excerpt) |
 |---|---|
@@ -30,9 +30,9 @@ ROUTE-A excerpts:
 | Pre-dawn | `pre-dawn slate grey, soft fog, one small ember-orange #db5c34 lamp` |
 | Drop | `high-key white void, pure white paper light, hard clean black shadows` |
 
-- Hex values lock colour well (ROUTE-A: 45 of the 49 prompts in its narrative batch had hex).
+- Hex values lock colour well; most prompts in a large batch benefit from explicit hex codes.
 - "One small red lamp as the only warm note" is lighting (one warm source in the scene) and is fine.
-- **Lesson**: 80 of ROUTE-A's 188 image prompts asked for monochrome ("pure monochrome, no colour at all", "X as the only colour"). The model greyed out even the permitted accent, and the video went grey. Prompt full colour; do monochrome, duotone and halftone in post.
+- **Lesson**: a large share of image prompts that asked for monochrome ("pure monochrome, no colour at all", "X as the only colour"). The model greyed out even the permitted accent, and the video went grey. Prompt full colour; do monochrome, duotone and halftone in post.
 
 ### Empty space for type
 
@@ -52,7 +52,7 @@ a vast low datacenter on a black plain at night, steam plumes rising from its ro
 
 Template: `assets/templates/canon.template.md` (human and non-human examples, self-check).
 
-ROUTE-A first pasted the whole outfit into every prompt. Two problems: close-up prompts that mention a skirt and boots pull the framing wider (19 of 35 close-up prompts still listed boots; one close-up plate came back as a half-body shot), and pasting produced splice errors. Later batches cut the description by framing:
+Pasting the whole outfit into every prompt caused two problems: close-up prompts that still mention boots or a skirt pull the framing wider, and pasting produced splice errors. Later batches cut the description by framing:
 
 | Framing | Describe up to |
 |---|---|
@@ -61,12 +61,12 @@ ROUTE-A first pasted the whole outfit into every prompt. Two problems: close-up 
 | MS | + bottom and accessories |
 | FS / WS | + footwear |
 
-- **Always state ethnicity and skin tone** for humans; for non-human characters, species, anatomy (limb, wing, horn counts) and colour hex. ROUTE-A-measured: without it the model drifted shot to shot and 12 plates were redone.
+- **Always state ethnicity and skin tone** for humans; for non-human characters, species, anatomy (limb, wing, horn counts) and colour hex. Without it the model drifts shot to shot and plates have to be redone.
 - A silhouette readable at thumbnail size plus one small signature colour, ideally the accent colour.
-- Version the canon and diff it before each batch; ROUTE-A's canon drifted silently (one batch lost the hair clip; "knee boots" vs "knee-high boots").
+- Version the canon and diff it before each batch; canon drifts silently (one batch loses a hair clip, another writes "knee boots" where the first wrote "knee-high boots").
 - Add "upright" to sitting, kneeling and lying poses.
 
-Pre-submit check (errors that really happened in ROUTE-A):
+Pre-submit check (common submission errors):
 - possessive splices: `black knee-high boots's black knee-high boots` (unnoticed for three batches);
 - the same prop twice;
 - a close-up that lists boots;
@@ -77,16 +77,16 @@ Casting batch (first batch): 3 looks × {turnaround sheet (front, three-quarter,
 
 ## 3. Identity method: test small, then lock
 
-ROUTE-A-measured on one image-model version:
+Checked on one image-model version:
 
 | Method | Result |
 |---|---|
 | Text canon + ethnicity | **adopted** for all later batches |
 | Image-model identity swap with another model | drifted from the plate style; a lying pose was refused |
-| An omni-reference parameter | not supported by that version; all 8 prompts rejected |
+| An omni-reference parameter | not supported by that version; every prompt rejected |
 | Whole face sheet as image reference | imported the grid layout: a floating giant head |
 | Single face as image reference | over-constrained: medium shots became busts, wide shots got a giant head |
-| Image weight per framing (1.0 / 0.5 / 0.3) | 20 prompts, no usable image |
+| Image weight per framing (1.0 / 0.5 / 0.3) | no usable image |
 | Size ladder in an empty studio ("a third of the frame" / "a tenth") | one batch, abandoned: "a third" came back knee-up, extreme wides failed |
 
 For a tiny figure in a wide shot, let the environment dominate the description (`a vast … hall, … a tiny figure far away`) instead of stating a ratio. Open models can train a character LoRA — the principle "test small, then lock" still holds.
@@ -97,15 +97,15 @@ Templates and procedure: [lipsync-production.md](lipsync-production.md). General
 
 ## 5. Song generation
 
-Style field: genre + BPM + metre + one adjective per instrument (drums, bass, synths, strings) + verse vocal (gender, delivery, "every word crisp and intelligible") + chorus vocal + structural events (call-and-response, stacked chants in the drop, key change into the last chorus) + mood words + mix. ROUTE-A's style field began `fashion show electroclash techno, 128 BPM, 4/4, dry analog kick, rolling acid bassline, …` and ran about 95 words.
+Style field: genre + BPM + metre + one adjective per instrument (drums, bass, synths, strings) + verse vocal (gender, delivery, "every word crisp and intelligible") + chorus vocal + structural events (call-and-response, stacked chants in the drop, key change into the last chorus) + mood words + mix. A style field is one line: genre, tempo, metre, one adjective per instrument, vocal quality, mood, and mix.
 
 Exclude field: the directions it is most likely to drift into (e.g. `rap, rock guitar, lo-fi, male lead vocal, mumbled vocals`).
 
 Lyrics field:
 - Section tags carry delivery: `[Verse 1 - spoken, deadpan]`, `[Chorus - sung, female vocal]`, `[Drop - chanted, stacked voices]`, `[Final Chorus - key change up]`, `[Outro - spoken, music falls away]`.
 - Spell numbers and acronyms as spoken, identical in the aligner and video prompts.
-- Density, ROUTE-A-measured: spoken ≈ 4 syllables/s (≈ 7 per bar at 132 BPM); sung chorus 2–3.5; held hooks 0.75–1.
+- Density: spoken delivery is dense, roughly one syllable per eighth note; sung choruses are looser; held hooks are sparse.
 - A device code can render that advances through the choruses (a countdown), and a changed last chorus.
-- Hooks that repeat (ROUTE-A: the title hook 7 times).
+- Hooks that repeat many times across the song.
 
-Prompted BPM and length are wishes: ROUTE-A prompted 128 BPM and got 131.5 → 133.9; lyrics written for 2:15 became a 5:06 pick. Measure after generation.
+Prompted BPM and length are wishes: the produced tempo can drift from the prompt, and a short lyric draft can end up in a much longer song. Measure after generation.

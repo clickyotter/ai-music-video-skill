@@ -1,55 +1,55 @@
-# Reference: TUI music video drawn frame-by-frame in code (September 2026)
+# Reference: TUI music video methods
 
-An all-code TUI-style music video. The left half is a DeepSeek Harness chat window rebuilt as one static HTML page per frame and screenshotted by headless Chromium; the right half is a terminal-drawn 'model world' (Transformer, convolution, diffusion, RLHF) painted with PIL. No generated images or video, no video editor, no hand keyframes: every frame is a pure function of song time. Song and lyrics are not distributed; the artwork is CC BY-NC-SA 4.0.
+An all-code TUI-style music video. One pane is a chat window rebuilt as one static HTML page per frame and screenshotted by headless Chromium; the other pane is a terminal-drawn "model world" (Transformer, convolution, diffusion, RLHF) painted with PIL. No generated images or video, no video editor, no hand keyframes: every frame is a pure function of song time. No existing song or artwork is distributed with this method.
 
 ## Form
 
 | | |
 |---|---|
-| Form | Python + PIL on a 1280×720 canvas at 24 fps; left pane = static HTML + Playwright screenshots at 354×537, right pane = PIL terminal-drawn model world |
-| Song | 211.9 s, timed against one exact mp3 (sha256 in data/song.json) |
-| Lyrics | LRCLIB LRC + an external word timeline; the repo stores text-free skeletons and rebuilds both files from your LRC, checked by sha256 |
-| Structure | 9 chapter groups A1–G over 0–211.9 s; continuity_full_v2 re-choreographs 96 shots; dancer timetable in mmd_motion_eval_20260927/pv_full.py |
-| Cuts | direction.py CHOREO table per shot pair: reflow / zoom / pan / spin / crt / glide, hard cut = None |
-| Render | dsh_her.py swaps the right engine's her pane for the screenshots in memory, renders chunks in parallel into one ffmpeg, concat, mux song + chime; 4K = 3× nearest-neighbour |
+| Form | Python + PIL canvas for the terminal pane; static HTML + Playwright screenshots for the chat pane |
+| Song | timed against one exact audio file, identified by hash |
+| Lyrics | LRC plus an external word timeline; the repo stores text-free timing skeletons and rebuilds both files from your LRC, checked by hash |
+| Structure | chapter groups, a continuity pass that re-choreographs shots, and a dancer timetable |
+| Cuts | a per-shot-pair choreography table: reflow / zoom / pan / spin / crt / glide, with hard cut as an explicit option |
+| Render | a renderer that swaps one pane for the screenshots in memory, renders chunks in parallel into one ffmpeg, concatenates, and muxes song + chime |
 
 ## Pipeline
 
-1. check — tools, fonts, song sha256 (`build.py:84`).
-2. lyrics — fetch LRCLIB LRC, merge text back into the two text-free timing skeletons; the rebuilt files must match stored sha256 or nothing is written (`tools/lyrics.py:222`).
-3. dancer — placeholder_h3.py draws stand-in dancer frames from the in-repo art (the real MMD + video-generation frames are not redistributed).
-4. pages — 9 batch scripts write one static HTML + a frames JSON per frame; node seg_shot.mjs screenshots every frame to dsh_frames/NNNNN.png, N = round(t × 24).
-5. render — dsh_her.py renders a lossless 720p master in parallel chunks, then ffmpeg converts with BT.709 and mixes the chime at 207.873 s.
+1. check — tools, fonts, song hash.
+2. lyrics — fetch the LRC, merge text back into the text-free timing skeletons; the rebuilt files must match the stored hash or nothing is written.
+3. dancer — draw stand-in dancer frames from in-repo art; the real motion-capture and generated frames are not redistributed.
+4. pages — batch scripts write one static HTML + a frames JSON per frame; a node script screenshots every frame to a numbered PNG, where the number is the timecode.
+5. render — render a lossless master in parallel chunks, then convert with BT.709 and mix the chime at its exact time.
 
 ## Why 'frame = f(t)' holds here
 
-- The repo states the contract itself: every frame is a pure function of song time t at 24 fps on 1280×720 (`docs/HOW_IT_WORKS.md:3`).
-- Every RNG is seeded from the frame index or t, never the wall clock: render_body draws with random.Random(index * 7919) (`full/engine.py:403`); transitions seed with index * 31; music sparkles seed with int(t * 48); the reflow particle field uses a fixed random.Random(11).
-- CSS animations are pinned to song time: seg_shot.mjs pauses every document.getAnimations() and sets currentTime = (t*1000) % duration (`seg_shot.mjs:37`), so the reasoning-row sweep lands identically on re-render.
-- The screenshot loop removes the remaining nondeterminism: it waits for document.fonts.ready (`seg_shot.mjs:22`), decodes every image, settles the first frame, and toggles the same stylesheet set per frame.
-- Parallel render is split at shot boundaries so the phosphor trail never crosses a segment (`full/engine.py:512`); each frame still gets index and prev only from the same timeline.
+- The contract is stated in the repo: every frame is a pure function of song time t.
+- Every RNG is seeded from the frame index or t, never the wall clock: body drawing, transitions and sparkles each use their own seeded generator.
+- CSS animations are pinned to song time: the screenshot script pauses every `document.getAnimations()` and sets `currentTime` from t, so the reasoning-row sweep lands identically on re-render.
+- The screenshot loop removes the remaining nondeterminism: it waits for `document.fonts.ready`, decodes every image, settles the first frame, and toggles the same stylesheet set per frame.
+- Parallel render is split at shot boundaries so the phosphor trail never crosses a segment; each frame still gets index and prev only from the same timeline.
 
 ## 8 transferable practices
 
-1. Frame = pure function of t, RNG seeded from the frame index. (`docs/HOW_IT_WORKS.md:3`, `full/engine.py:403`) Pitfall: any Math.random/Date.now leaks into re-renders and sub-frame averaging.
-2. Pin CSS/JS animation time to song time, not the wall clock. (`seg_shot.mjs:37`) Pitfall: skipping document.fonts.ready or image decode gives a wrong first frame and font jumps.
-3. One static HTML page per frame; the screenshot filename is the timecode (NNNNN.png, N = round(t×24)). Pitfall: define the rounding rule once — 24→60 is not an integer ratio.
-4. Replace a layer, not the engine: dsh_her.py monkey-patches kit.her_layer / me_pane in memory so every existing zoom/pan/isolate choreography acts on the new window (`dsh_her.py:27`). Pitfall: patch functions, not production files, or the original engine and the variant drift apart.
-5. Transitions are code carrying an object across the cut, not wipes: reflow dissolves A into glyph particles that fly along Hilbert-matched arcs to B's bright points (`transitions.py:64`); zoom is a match-on-action between two rects (`direction.py:223`). Pitfall: a wipe reads as a cut; a carried object reads as continuity.
-6. Text-free lyric skeleton + sha256 rebuild for rights-cleared distribution (`tools/lyrics.py:222`). Pitfall: a different lyric version aborts the whole rebuild — that is the feature, not a bug.
-7. Timeline continuity asserted in code: finalize() raises on any gap/overlap and shots must cover 0..END_T; the dancer plan asserts adjacency to 1e-9 s (`pv_full.py:35`). Pitfall: a silent gap is a bug that ships; assert it instead.
-8. Audio features precomputed once and cached; correct the clock against reality (audio_features is 48.039 rows/s, not 48 — kit.py recomputes music.RATE, `kit.py:50`). Pitfall: trust a nominal sample rate and the whole song drifts 0.19 s by the end.
+1. Frame = pure function of t, RNG seeded from the frame index. Pitfall: any `Math.random` / `Date.now` leaks into re-renders and sub-frame averaging.
+2. Pin CSS/JS animation time to song time, not the wall clock. Pitfall: skipping `document.fonts.ready` or image decode gives a wrong first frame and font jumps.
+3. One static HTML page per frame; the screenshot filename is the timecode. Pitfall: define the rounding rule once — 24→60 is not an integer ratio.
+4. Replace a layer, not the engine: monkey-patch the pane function in memory so existing zoom/pan/isolate choreography acts on the new window. Pitfall: patch functions, not production files, or the original engine and the variant drift apart.
+5. Transitions are code carrying an object across the cut, not wipes: dissolve A into glyph particles that fly along Hilbert-matched arcs to B's bright points; match on action between two rects. Pitfall: a wipe reads as a cut; a carried object reads as continuity.
+6. Text-free lyric skeleton + hash rebuild for rights-cleared distribution. Pitfall: a different lyric version aborts the whole rebuild — that is the feature, not a bug.
+7. Timeline continuity asserted in code: the finalizer raises on any gap or overlap and shots must cover the whole timeline; the dancer plan asserts adjacency. Pitfall: a silent gap is a bug that ships; assert it instead.
+8. Audio features precomputed once and cached; correct the clock against reality. Pitfall: trust a nominal sample rate and the whole song drifts by the end.
 
 ## How it differs from the other routes
 
 - vs the generated route: this spends zero budget on plates, clips and lip-sync; the whole 'performer' is a TUI character plus a chat window, so identity drift cannot happen.
 - vs the all-code cartoon route: this has two canvases with two determinism strategies (PIL drawing + browser screenshots), while the cartoon route is one p5.js world; transitions are per-shot-pair choreography in a table, not a brush-wipe vocabulary.
-- vs the three.js plates route: that aligns words with its own CTC pipeline and drives a WebGL engine at 60 fps; this uses a pre-existing LRC + external word timeline and draws with PIL at 24 fps. Both still land on the same floor: the song is the clock, and times are looked up by lyric content, never typed as seconds.
+- vs the three.js plates route: that aligns words with its own CTC pipeline and drives a WebGL engine at a high frame rate; this uses a pre-existing LRC + external word timeline and draws with PIL. Both still land on the same floor: the song is the clock, and times are looked up by lyric content, never typed as seconds.
 
 ## Asset boundaries
 
-- Code: MIT. The dsh frontend assets used for the chat window are vendored with their own package metadata.
-- Art: whale-maid expressions and sprites are CC BY-NC-SA 4.0 fan material.
-- Song and lyrics: not in the repo. The mp3 must be supplied by the user and is sha256-checked against the exact file the film was timed on; the LRC is fetched from LRCLIB or supplied by the user (build.py:11).
-- Dancer frames: the original MMD + video-generation frames are not redistributed; the build substitutes placeholder frames from the in-repo art.
-- Fonts: defaults are Windows fonts (Consolas, msyh.ttc, seguisym.ttf) with environment-variable overrides — check FONTS.md before rendering on another OS.
+- Code: MIT. Vendored frontend assets keep their own package metadata.
+- Art: fan material under CC BY-NC-SA 4.0.
+- Song and lyrics: not in the repo. The audio must be supplied by the user and is checked against the exact file the film was timed on; the LRC is fetched from a lyric service or supplied by the user.
+- Dancer frames: original motion-capture and generated frames are not redistributed; the build substitutes placeholder frames.
+- Fonts: check the font list before rendering on another OS.
