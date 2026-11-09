@@ -38,7 +38,7 @@
 
 ## TUI
 
-参考 `cases/tui-code-mv.md`。用 Pillow 或本地 HTML/Canvas 构建终端与聊天界面。
+参考 `production-methods.md` 的路线 C。用 Pillow 或本地 HTML/Canvas 构建终端与聊天界面。
 CSS/JS 动画暂停在歌曲时间，等待字体和图片解码，固定随机种子。
 实际实现必须遵守同一个帧取样规则；案例的帧率、角色和音乐不直接成为新项目素材。
 
