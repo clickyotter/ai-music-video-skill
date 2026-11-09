@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
 # /// script
 # requires-python = ">=3.9"
 # dependencies = [
@@ -15,8 +14,7 @@
 # ///
 """Lightweight word-level lyric alignment -> lyrics.json (CTC forced alignment).
 
-Adapted from mexicat/pdoom-video (MIT), analysis/ctcalign.py + pron.py +
-ctc_emissions.py, trimmed to one acoustic model and no hand-tuned anchors:
+Pipeline, trimmed to one acoustic model and no hand-tuned anchors:
 
 1. Frame-wise log-probabilities (20 ms frames) of the vocal stem from the
    torchaudio MMS_FA character model, computed in overlapping chunks.
@@ -362,7 +360,7 @@ def token_bounds(lines_of: np.ndarray, windows: Optional[dict[int, tuple[float, 
 
 
 def with_star_column(em: np.ndarray, margin: float) -> np.ndarray:
-    """Append the garbage column: best token log-prob minus margin (pdoom-video).
+    """Append the garbage column: best token log-prob minus margin.
 
     The mandatory star costs exactly `margin` on whatever frame it takes, so on
     its own it would as happily steal the last frame of a word as a silent

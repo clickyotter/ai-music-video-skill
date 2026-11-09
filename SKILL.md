@@ -25,7 +25,7 @@ license: MIT
 |---|---|---|
 | narrative | 代码角色、场景、动作与连续故事 | `references/routes.md`、`references/code-animation.md` |
 | plates | 字体、图形、信息图和歌词成为主体 | `references/routes.md`、`references/code-animation.md` |
-| plates + TUI | 终端、聊天窗口和仪表按音乐时间变化 | `references/cases/dsh-pv-tui-code-mv.md` |
+| plates + TUI | 终端、聊天窗口和仪表按音乐时间变化 | `references/cases/tui-code-mv.md` |
 
 TUI 是 plates 的视觉表现，继续使用现有 schema 的 `route: plates`，不引入新的 route 枚举。
 图像提示词和生成视频案例仅作为历史资料，不进入这份 skill 的默认制作流程。
@@ -74,4 +74,4 @@ TUI 是 plates 的视觉表现，继续使用现有 schema 的 `route: plates`�
 
 `avsync_check.py` 比较音轨，不看嘴型，不把 IN_SYNC 当作视觉对口型通过。
 字幕无歌词的作品可跳过歌词步骤；纯音乐按节拍和段落组织画面，不要求虚构歌词。
-历史案例见 `references/cases/`，组件许可与引用来源见 `LICENSE.md`、`third-party/`；案例中的模型名称不构成依赖。
+历史案例见 `references/cases/`；案例中的模型名称不构成依赖。

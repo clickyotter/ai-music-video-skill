@@ -1,10 +1,10 @@
 # Case: two all-code P(doom) videos (September 2026)
 
-Two creators made all-code music videos, with Claude in Claude Code, for the Suno "Claude-Pop" version of *I'm Upping My P(doom)* (156.6 s) posted by @slimer48484. No generated images or video: every frame is a function of song time. EV's director opened their session by pointing at PD's repository. Song, lyrics and the Clawd character belong to their owners; learn the methods, don't reuse the assets (see CREDITS.md).
+Two all-code music videos, with Claude in Claude Code, for the Suno "Claude-Pop" version of *I'm Upping My P(doom)* (156.6 s). No generated images or video: every frame is a function of song time. Song, lyrics and the Clawd character belong to their owners; learn the methods, don't reuse the assets.
 
-Upstream: https://github.com/JohnHeibel/PDoomVideo · https://github.com/JohnHeibel/ClaudeAnimationBase (MIT) · https://github.com/mexicat/pdoom-video (MIT, code only). PDoomVideo declares no license; this skill only summarises it and quotes a few lines.
+This skill summarises the three public implementations below and quotes a few lines.
 
-## PD — PDoomVideo (John Heibel)
+## PD — watercolour cartoon p5.js implementation
 
 | | |
 |---|---|
@@ -20,11 +20,11 @@ Learn: the code character and its acting API; the guest registry; the Out column
 
 Don't copy: karaoke progress estimated from character counts; cuts taken from subtitle times; a grid at the wrong tempo ratio; one global jitter seed; a front-only character; cross-chapter contracts that live only in comments.
 
-## CAB — ClaudeAnimationBase (John Heibel, MIT)
+## CAB — general character-animation base
 
-The author's later general base: a 461-line guide with three goals (Handmade, Alive, One piece) over seven rules; **reads** timing; an animation-principles section (no twinning, no constant speed); 31 emotions and 5 key views; per-element `boilSeed(key)`; additive `glow()`; three review scales (sheet / strip / crop, with `crop-at` following a world point); a common-failures list; "never reuse the examples". Rule 6, "Transitions always", makes every seam a transition. The author observed that higher effort made scenes richer and ran all test films at xhigh.
+A later general base: a 461-line guide with three goals (Handmade, Alive, One piece) over seven rules; **reads** timing; an animation-principles section (no twinning, no constant speed); 31 emotions and 5 key views; per-element `boilSeed(key)`; additive `glow()`; three review scales (sheet / strip / crop, with `crop-at` following a world point); a common-failures list; "never reuse the examples". Rule 6, "Transitions always", makes every seam a transition. Higher effort made scenes richer; all test films ran at xhigh.
 
-## PV — pdoom-video (Giacomo Magnanini / mexicat, MIT for code)
+## PV — three.js / WebGL implementation
 
 | | |
 |---|---|
@@ -34,14 +34,14 @@ The author's later general base: a 461-line guide with three goals (Handmade, Al
 | Timeline | 22 entries (14 plates + 3 prompt interludes + 4 hooks + outro), median entry 6.8 s, hooks 3–4 beats |
 | Cuts | 21 boundaries, all on beats, 7 on downbeats; between 0.43 s before and 0.03 s after the line's first word |
 | Code | scenes ≈ 19,600 lines (largest 1461), engine ≈ 2400, analysis Python ≈ 1300–1500 |
-| Render | the author: 4K song ≈ 2.5 h on an M5 Pro, 13 GB at CRF 16 |
+| Render | 4K song ≈ 2.5 h on an M5 Pro, 13 GB at CRF 16 |
 | Process | scenes owned by several agents; the treatment records revisions 2–5 with reasons |
 
 Learn: the alignment and analysis pipeline ([lyric-alignment.md](../lyric-alignment.md)); approx data first and content-addressed times; the timeline as rules; lyrics as graphics; the motif carrying transitions; the running device appearing in place; hooks escalating with the arrangement; motion-blur rules; the hand-off sheet; the rewind-to-frame-1 ending; type craft.
 
 Don't copy: downstream geometry copied into upstream scenes; 1000+-line scene files; QA scripts with a hard-coded tempo and phase (0.708 s vs the fitted 0.238 s); an Apple-only Whisper; a hard-coded `metal` GPU backend.
 
-### A taste file in five parts (distilled from PV's treatment)
+### A taste file in five parts
 
 1. **Concept in one paragraph**: "presented as plates from an illustrated treatise on the end of the world: each set piece has its own instrument, idiom and dry humour"; visual puns and transformations, never literal illustration of each line.
 2. **Voice and motion**: "Dynamic: something is always moving, and big changes land on the beat … strong eases (`outExpo`, `inOutCubic`, springs), holds, then snaps."

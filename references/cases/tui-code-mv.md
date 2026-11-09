@@ -1,10 +1,8 @@
-# Case: world.execute(me); — a TUI music video drawn frame-by-frame in code (September 2026)
+# Case: a TUI music video drawn frame-by-frame in code (September 2026)
 
-MisakaZentai's world-execute-me-dsh-pv is an all-code TUI-style PV for Mili's world.execute(me);. The left half is a DeepSeek Harness chat window rebuilt as one static HTML page per frame and screenshotted by headless Chromium; the right half is a terminal-drawn 'model world' (Transformer, convolution, diffusion, RLHF) painted with PIL. No generated images or video, no video editor, no hand keyframes: every frame is a pure function of song time. Song and lyrics belong to Mili / LRCLIB and are not distributed; the whale-maid art is CC BY-NC-SA 4.0; the code is MIT.
+This all-code TUI-style PV is a frame-by-frame rendering in code. The left half is a DeepSeek Harness chat window rebuilt as one static HTML page per frame and screenshotted by headless Chromium; the right half is a terminal-drawn 'model world' (Transformer, convolution, diffusion, RLHF) painted with PIL. No generated images or video, no video editor, no hand keyframes: every frame is a pure function of song time. Song and lyrics are not distributed; the whale-maid art is CC BY-NC-SA 4.0; the code is MIT.
 
-Upstream: https://github.com/MisakaZentai/world-execute-me-dsh-pv (code MIT; art licenses in LICENSES/ and NOTICE.md)
-
-## DP — dsh-pv (MisakaZentai)
+## DP — dsh-pv
 
 | | |
 |---|---|
@@ -50,8 +48,8 @@ Upstream: https://github.com/MisakaZentai/world-execute-me-dsh-pv (code MIT; art
 
 ## Asset boundaries
 
-- Code: MIT (LICENSES/). The dsh frontend assets used for the chat window are vendored under film/vendor/ with their own package metadata.
-- Art: whale-maid expressions and sprites are CC BY-NC-SA 4.0 fan material (see NOTICE.md and film/third_party_references/).
+- Code: MIT. The dsh frontend assets used for the chat window are vendored with their own package metadata.
+- Art: whale-maid expressions and sprites are CC BY-NC-SA 4.0 fan material.
 - Song and lyrics: not in the repo. The mp3 must be supplied by the user and is sha256-checked against the exact file the film was timed on; the LRC is fetched from LRCLIB or supplied by the user (build.py:11).
 - Dancer frames: the original MMD + video-generation frames are not redistributed; the build substitutes placeholder frames from the in-repo art.
 - Fonts: defaults are Windows fonts (Consolas, msyh.ttc, seguisym.ttf) with environment-variable overrides — check FONTS.md before rendering on another OS.

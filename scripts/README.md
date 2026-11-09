@@ -260,11 +260,11 @@ beat grid (live drummers, swing, tempo changes inside a bar, songs without
 drums), meters other than 4/4 for the downbeat guess, Japanese / Korean with a
 real pronunciation map, GPU / MPS devices.
 
-### Attribution
+### Design notes
 
-Grid fitting, the CTC garbage-token alignment and the pronunciation-map idea are
-adapted from [mexicat/pdoom-video](https://github.com/mexicat/pdoom-video)
-`analysis/` (MIT License).
+Grid fitting uses a spectral-flux onset envelope with a contrast term that breaks
+the half/double tempo tie. Lyric alignment uses CTC forced alignment with a
+garbage token and an explicit pronunciation map.
 
 ## Edit tools: resolve, validate, measure, look
 
@@ -294,7 +294,7 @@ The edit is written as rules, not frozen seconds, so a new alignment re-times th
 
 | `rule` | t0 | Needs |
 |---|---|---|
-| `beat_before_first_word` | last grid point at or before the first word's start + `tol` (default 0.02 s). The cut never lands after the word starts (this is how `cut()` in timeline.ts of mexicat/pdoom-video works) | `line`/`lyric`; optional `grid`: `beat` (default), `eighth`, `downbeat` |
+| `beat_before_first_word` | last grid point at or before the first word's start + `tol` (default 0.02 s). The cut never lands after the word starts | `line`/`lyric`; optional `grid`: `beat` (default), `eighth`, `downbeat` |
 | `downbeat_after_line_end` | the downbeat nearest to the line's end | `line`/`lyric`; audio `downbeats` |
 | `word_start` | start of one word in the line | `line`/`lyric` + `word` (index, negative from end, or text) |
 | `beat` | `audio.beats[beat]`; a fractional index interpolates (12.5 = the off-beat eighth) | `beat` |

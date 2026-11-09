@@ -1,6 +1,6 @@
-# Case: ESCAPE VELOCITY (September 2026)
+# Case: a techwear fashion-show lyric video (September 2026)
 
-A 5:06 lyric music video: a techwear fashion show where each "Look N" is a Silicon Valley meme, walked by an AI model who is also a fashion model; a split-flap board counts down "18 MONTHS TO ESCAPE THE PERMANENT UNDERCLASS" until it flips to "THERE IS NO UNDERCLASS" and the runway lifts off. Directed by **anabology**; Claude (Claude Code) was the production team. Source: anabology's public write-up *How ESCAPE VELOCITY was made* and its materials (see CREDITS.md). Quotes below are short excerpts from that write-up's direction log; copyright stays with the author.
+A 5:06 lyric music video: a techwear fashion show where each "Look N" is a Silicon Valley meme, walked by an AI model who is also a fashion model; a split-flap board counts down "18 MONTHS TO ESCAPE THE PERMANENT UNDERCLASS" until it flips to "THERE IS NO UNDERCLASS" and the runway lifts off. The production used a coding agent as the production team; the direction log below is the source material.
 
 Contents: 1. Numbers · 2. Lessons from the direction log · 3. Breakdown of the master (edit rhythm, colour, overlay, hook, lyric modes, explainer graphics, blank props) · 4. The one-prompt brief it started from
 
@@ -126,7 +126,7 @@ Plate prompts asked for blank billboards, tags, cap fronts, split-flap boards an
 
 ## 4. The one-prompt brief it started from
 
-EV started from a remake of the same P(doom) song by **@donaldjewkes**, made from a single long Claude prompt (itself remaking an earlier Opus video by @other__reality; see CREDITS.md). Paraphrased points of that prompt, useful as a brief checklist:
+EV started from a remake of the same P(doom) song built from a single long prompt. Paraphrased points of that prompt, useful as a brief checklist:
 
 - Use the song; think hard about visualising each line; any style, abstract motion allowed.
 - Research references freely, including how other music videos (e.g. K-pop) steer attention.

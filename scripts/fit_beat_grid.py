@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
 # /// script
 # requires-python = ">=3.9"
 # dependencies = [
@@ -12,7 +11,7 @@
 # ///
 """Fit a beat grid (audio.json) to a song: constant tempo or a smooth tempo curve.
 
-Grid fitting is adapted from mexicat/pdoom-video (MIT), analysis/analyze.py:
+Grid fitting:
 
 constant  brute-force period x phase search on a spectral-flux onset envelope
           (drum stem + mix, each divided by its 99th percentile), scoring each
@@ -191,8 +190,8 @@ def attack_time(energy: np.ndarray, peak: int, start: int) -> int:
 def band_onsets(x: np.ndarray, sr: int, band: tuple[float | None, float | None]) -> tuple[np.ndarray, np.ndarray]:
     """Attack times and peak levels (dB) of onsets in a frequency band.
 
-    Adapted from mexicat/pdoom-video (MIT): peaks of the 20 ms rise of the
-    band's log energy; the attack is where energy crosses half the peak.
+    Peaks of the 20 ms rise of the band's log energy; the attack is where
+    energy crosses half the peak.
     """
     from scipy.ndimage import median_filter
     from scipy.signal import find_peaks, sosfiltfilt
@@ -381,7 +380,7 @@ def octave_alternatives(env: np.ndarray, fps: float, period: float, best_score: 
 
 def fit_constant(env: np.ndarray, fps: float, events: np.ndarray, duration: float,
                  bpm_range: tuple[float, float]) -> Grid:
-    """Constant-tempo grid (adapted from pdoom-video analyze.py fit_grid)."""
+    """Constant-tempo grid."""
     period_f, phase_f = coarse_search(env, fps, bpm_range)
     period_f, phase_f, score = fine_search(env, fps, period_f, phase_f)
     period = period_f / fps

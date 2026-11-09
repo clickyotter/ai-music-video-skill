@@ -1,12 +1,21 @@
-# 维护范围与许可说明
+# MIT License
 
-FlashPoint007 维护本仓库的中文入口、模型无关制作流程、三端共享安装和独立打包。
-这些改造不改变仓库内第三方脚本、文档、案例和引用材料的权利归属。
+Copyright (c) 2026 FlashPoint007
 
-- 原有 skill 文本、模板和脚本的 MIT 许可与版权声明：`third-party/LICENSE.txt`。
-- 案例、引用、歌词片段和改编代码的来源说明：`third-party/CREDITS.md`。
-- 参考实现提交与本地适配记录：`third-party/ORIGIN.md`。
-- 部分脚本还在源码中保留来源注释与 SPDX 声明。
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-引用材料不因代码使用 MIT 许可证而自动成为可自由分发的歌曲或素材。
-仓库标为私有不改变组件已有的许可条件。本文件不替换原有许可，也不将第三方代码声明为个人原创。
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

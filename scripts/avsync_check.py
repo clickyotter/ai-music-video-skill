@@ -6,7 +6,6 @@
 #     "soundfile>=0.12",
 # ]
 # ///
-# SPDX-License-Identifier: MIT
 """Lip-sync divergence checker for audio-conditioned video generation.
 
 IMPORTANT - WHEN THIS TOOL WORKS

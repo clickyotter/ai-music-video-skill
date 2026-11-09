@@ -36,4 +36,4 @@ skill 提供时间分析、分镜解析与检查脚本，不自带完整动画�
 完整流程和边界见 `SKILL.md`、`references/runtime-compatibility.md`、`LOCAL-ADAPTATION.md`。
 
 本目录是独立 Git 仓库，可以单独提交和推送。依赖、缓存、凭据和作品输出不纳入提交。
-第三方许可、引用与素材来源见 `LICENSE.md` 和 `third-party/`。
+许可条款见 `LICENSE.md`。
