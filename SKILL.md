@@ -33,11 +33,12 @@ TUI 是 plates 的视觉表现，继续使用现有 schema 的 `route: plates`�
 
 ## 制作顺序
 
-1. 从 `assets/templates/taste.template.md` 写 TASTE.md：主题、路线、色彩、字体、尺寸、帧率和时长。
-2. 测量最终音频的真实时长。已有分轨时用 `scripts/check_timebase.py` 对齐；没有分轨时直接使用最终混音。
-3. 生成或导入 `audio.json`、`lyrics.json`，明确时间精度，按下面的时间轴规则处理。
-4. 编写 STORYBOARD.md 和 shots.json，用 `scripts/resolve_shots.py` 解析锚点，再用 `scripts/validate_shots.py` 检查。
-5. 在作品目录编写或复用本地渲染器，完成代码动画、字幕、原音轨合成与最终文件检查。
+1. 先读 `references/production-methods.md`，按题材和执行成本选择路线：A 生成素材、B 全代码角色、C TUI 双画布。
+2. 从 `assets/templates/taste.template.md` 写 TASTE.md：主题、路线、色彩、字体、尺寸、帧率和时长。
+3. 测量最终音频的真实时长。已有分轨时用 `scripts/check_timebase.py` 对齐；没有分轨时直接使用最终混音。
+4. 生成或导入 `audio.json`、`lyrics.json`，明确时间精度，按下面的时间轴规则处理。
+5. 编写 STORYBOARD.md 和 shots.json，用 `scripts/resolve_shots.py` 解析锚点，再用 `scripts/validate_shots.py` 检查。
+6. 在作品目录编写或复用本地渲染器，完成代码动画、字幕、原音轨合成与最终文件检查。
 
 规模较小的作品由主代理完成。独立章节可并行时才按宿主规则分工，见 `references/agent-workflows.md`。
 复用已有授权和项目选择，不因历史案例中的审批节点重复询问。
