@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Music Video Skill · 用代码制作卡点 MV</title>
+    <meta
+      name="description"
+      content="音乐视频制作 Skill。用 Codex、Claude Code CLI 或 DSH 分析节拍、安排歌词和分镜，用本地代码渲染画面。试听 16 秒交互样片。"
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="site.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="#top" class="brand">
+        <img src="mark.svg" width="34" height="34" alt="" />
+        AI Music Video
+        <em>Skill</em>
+      </a>
+      <nav>
+        <a href="#demo">试听样片</a>
+        <a href="#install">安装</a>
+        <a class="git" href="https://github.com/clickyotter/ai-music-video-skill">GitHub ↗</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="lead">
+          <small>
+            <i></i>
+            CODE-DRIVEN MV　/　音乐视频制作工具
+          </small>
+          <h1>
+            让每一帧
+            <br />
+            <span>
+              踩准每一拍
+              <span class="dot">。</span>
+            </span>
+          </h1>
+          <p>给编码助手一首歌。用 AI Music Video Skill 分析节拍、编排歌词和分镜，再用本地代码画出一支 MV。</p>
+          <div class="actions">
+            <a id="listen" href="#demo">▶　播放 16 秒样片</a>
+            <a href="#install">安装 Skill　↓</a>
+          </div>
+          <div class="host">Codex　 /　 Claude Code CLI　 /　 DSH</div>
+        </div>
+        <div class="deck" aria-hidden="true">
+          <div class="disc">
+            <div class="label">
+              <svg viewBox="0 0 200 200">
+                <defs><path id="ring" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" /></defs>
+                <text>
+                  <textPath href="#ring" textLength="525">
+                    CLICKYOTTER　★　SIDE A　/　120 BPM　★　AI MUSIC VIDEO　★　
+                  </textPath>
+                </text>
+                <text x="100" y="78" text-anchor="middle" class="big">MV:01</text>
+                <path d="M60 129h80m-80 5h80m-80 5h80" stroke="#161412" stroke-width="3" />
+                <text x="100" y="158" text-anchor="middle">STEREO</text>
+              </svg>
+            </div>
+          </div>
+          <div class="arm"><div></div></div>
+        </div>
+      </section>
+      <section id="demo">
+        <div class="caption">
+          <small>
+            <i></i>
+            SIDE A　 /　互动样片
+          </small>
+          <span>120 BPM　 ·　 4/4　 ·　 00:16</span>
+        </div>
+        <div class="screen">
+          <canvas width="960" height="320" aria-hidden="true"></canvas>
+          <div class="shot">
+            <b id="frame">01 / 04</b>
+            <h2 id="name">频率</h2>
+          </div>
+          <button id="toggle" aria-label="播放样片">▶</button>
+        </div>
+        <div class="transport">
+          <output id="clock">00:00</output>
+          <div id="wave">
+            <input aria-label="样片进度（秒）" type="range" min="0" max="16" value="0" step="0.01" />
+          </div>
+          <span>00:16</span>
+        </div>
+        <div id="cuts" role="group" aria-label="跳到镜头">
+          <button aria-pressed="true">01　频率</button>
+          <button>02　共振</button>
+          <button>03　跃迁</button>
+          <button>04　回声</button>
+        </div>
+        <p>
+          浏览器实时合成音乐和画面。每 8 拍切换一镜，点击镜头或拖动进度条试试。
+          <br />
+          <a href="shots.json">查看分镜 ↗</a>
+          　
+          <a href="audio.json">节拍数据 ↗</a>
+        </p>
+      </section>
+      <section id="install">
+        <div>
+          <small>SIDE B　 /　快速上手</small>
+          <h2>从第一拍开始。</h2>
+          <p>
+            准备 Git、Python 3.9+、FFmpeg 5.1+ 和 ffprobe。先安装到 Codex 的共享目录，再按需连接其他客户端。
+          </p>
+          <a href="https://github.com/clickyotter/ai-music-video-skill#readme">完整安装与验证步骤 ↗</a>
+        </div>
+        <div class="terminal">
+          <button data-copy="cmd">复制命令</button>
+          <small>01　/　INSTALL</small>
+          <pre id="cmd">
+git clone https://github.com/clickyotter/ai-music-video-skill.git ~/.agents/skills/ai-music-video</pre
+          >
+          <button data-copy="prompt">复制提示词</button>
+          <small>02　/　PROMPT</small>
+          <p id="prompt">
+            用 ai-music-video 为我的歌制作一支代码绘制的歌词 MV。先给出分镜和节拍表，再做 8
+            秒副歌预览，检查切点后再渲染全片。
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="https://clickyotter.github.io/">← 水獭的个人主页</a>
+      <a href="https://github.com/clickyotter/ai-music-video-skill/blob/main/SKILL.md">查看工作流 ↗</a>
+    </footer>
+  </body>
+</html>

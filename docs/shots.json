@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "route": "plates",
+  "duration": 16,
+  "shots": [
+    {
+      "id": "s001",
+      "t0": 0,
+      "t1": 4,
+      "source": "code",
+      "action": "圆环随低音脉冲扩张",
+      "reads": [
+        {
+          "t0": 0.5,
+          "t1": 3,
+          "what": "频率"
+        }
+      ],
+      "out": "match cut: rim to lines"
+    },
+    {
+      "id": "s002",
+      "t0": 4,
+      "t1": 8,
+      "source": "code",
+      "action": "平行声波随节拍起伏",
+      "reads": [
+        {
+          "t0": 4.5,
+          "t1": 7,
+          "what": "共振"
+        }
+      ],
+      "out": "hard cut on beat"
+    },
+    {
+      "id": "s003",
+      "t0": 8,
+      "t1": 12,
+      "source": "code",
+      "action": "星点从中心辐射",
+      "reads": [
+        {
+          "t0": 8.5,
+          "t1": 11,
+          "what": "跃迁"
+        }
+      ],
+      "out": "iris to core"
+    },
+    {
+      "id": "s004",
+      "t0": 12,
+      "t1": 16,
+      "source": "code",
+      "action": "余波绕轨道汇聚",
+      "reads": [
+        {
+          "t0": 12.5,
+          "t1": 15,
+          "what": "回声"
+        }
+      ],
+      "out": "fade to black"
+    }
+  ]
+}
